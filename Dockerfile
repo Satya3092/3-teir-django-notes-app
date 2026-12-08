@@ -16,5 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . /app/backend
 
 EXPOSE 8000
-#RUN python manage.py migrate
-#RUN python manage.py makemigrations
+
+# Apply migrations, then start Django on all interfaces so -p 8000:8000 works.
+# Uses MySQL when DB_HOST is set, otherwise SQLite (see notesapp/settings.py).
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"]
